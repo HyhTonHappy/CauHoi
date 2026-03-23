@@ -63,12 +63,14 @@
   .grade-btn[data-grade="7"]::before { background: linear-gradient(135deg, rgba(255,107,107,0.15), transparent); }
   .grade-btn[data-grade="8"]::before { background: linear-gradient(135deg, rgba(78,205,196,0.15), transparent); }
   .grade-btn[data-grade="9"]::before { background: linear-gradient(135deg, rgba(167,139,250,0.15), transparent); }
+  .grade-btn[data-grade="10"]::before { background: linear-gradient(135deg, rgba(167,139,250,0.15), transparent); }
   .grade-btn:hover { transform: translateY(-6px) scale(1.02); border-color: rgba(255,255,255,0.2); box-shadow: var(--shadow); }
   .grade-btn:hover::before { opacity: 1; }
   .grade-btn[data-grade="6"]:hover { border-color: var(--accent); }
   .grade-btn[data-grade="7"]:hover { border-color: var(--accent2); }
   .grade-btn[data-grade="8"]:hover { border-color: var(--accent3); }
   .grade-btn[data-grade="9"]:hover { border-color: var(--accent4); }
+  .grade-btn[data-grade="10"]:hover { border-color: var(--accent4); }
   .grade-icon { font-size: 2.5rem; line-height: 1; }
   .grade-label { font-family: 'Baloo 2', cursive; font-size: 1.6rem; font-weight: 800; }
   .grade-count { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
@@ -76,6 +78,8 @@
   .grade-btn[data-grade="7"] .grade-label { color: var(--accent2); }
   .grade-btn[data-grade="8"] .grade-label { color: var(--accent3); }
   .grade-btn[data-grade="9"] .grade-label { color: var(--accent4); }
+  .grade-btn[data-grade="10"] .grade-label { color: var(--accent4); }
+
 
   /* QUIZ */
   #screen-quiz { flex-direction: column; align-items: center; padding: 24px 20px 60px; position: relative; z-index: 1; gap: 20px; }
@@ -307,8 +311,8 @@
       <div class="grade-count" id="count-9">0 câu hỏi</div>
     </button>
     <button class="grade-btn" data-grade="10" onclick="startQuiz(10)">
-      <div class="grade-icon">🎵</div>
-      <div class="grade-label">Âm nhạc</div>
+      <div class="grade-icon">🎬</div>
+      <div class="grade-label">Phim ảnh</div>
       <div class="grade-count" id="count-10">0 câu hỏi</div>
     </button>
   </div>
@@ -370,7 +374,7 @@ const QUESTIONS = {
     { type:"text", question:"Chủ đề buộc phải hỏi: Ông thầy dạy AI họ và tên là gì? (3 điểm). Nếu trả lời tên thầy là 'Trần Văn A' thì sẽ được 3 điểm, nếu trả lời đúng họ 'Trần' hoặc tên 'A' hoặc tên lót 'Văn' sẽ được 1 điểm, trả lời sai sẽ không được điểm nào." },
     { type:"image", question:"Chủ đề âm nhạc: Nhìn hình đoán tên bài hát? (2 điểm)", image:"kbg.jpg" },
     { type:"image", question:"Chủ đề gameshow: Nhìn hình đoán tên chương trình? (1 điểm)", image:"altp.png]" },
-    { type:"text", question:"Chủ đề hỏi cho có: Happy Ultra Ego là biệt danh của tui, vậy nó gắn liền tới nhân vật nào mà tui cực kỳ thích trong 10 năm qua? (Gợi ý: Nhân vật trong phim hoạt hình 6 chữ) (3 điểm)" },
+   { type:"text", question:"Chủ đề hỏi cho có: Happy Ultra Ego là biệt danh của tui, vậy nó gắn liền tới nhân vật nào mà tui cực kỳ thích trong 10 năm qua? (Gợi ý: Nhân vật trong phim hoạt hình 6 chữ, được mệnh danh là hoàng tử của 1 vùng đất nào đó) (3 điểm)" },
     { type:"image", question:"Chủ đề hành động: Nhìn hình đoán hành động của các bạn trẻ thường hay làm? (1 điểm)", image:"c.png" },
     { type:"image", question:"Chủ đề phim hiện đại: Nhìn hình đoán đây là nhân vật gì? (2 điểm)", image:"cm.jpg" }
   ],
@@ -392,7 +396,7 @@ const QUESTIONS = {
     { type:"text", question:"Chủ đề buộc phải hỏi: Ông thầy dạy AI họ và tên là gì? (3 điểm). Nếu trả lời tên thầy là 'Trần Văn A' thì sẽ được 3 điểm, nếu trả lời đúng họ 'Trần' hoặc tên 'A' hoặc tên lót 'Văn' sẽ được 1 điểm, trả lời sai sẽ không được điểm nào." },
     { type:"image", question:"Chủ đề âm nhạc: Nhìn hình đoán tên bài hát? (2 điểm)", image:"kbg.jpg" },
     { type:"image", question:"Chủ đề gameshow: Nhìn hình đoán tên chương trình? (1 điểm)", image:"altp.png]" },
-    { type:"text", question:"Chủ đề hỏi cho có: Happy Ultra Ego là biệt danh của tui, vậy nó gắn liền tới nhân vật nào mà tui cực kỳ thích trong 10 năm qua? (Gợi ý: Nhân vật trong phim hoạt hình 6 chữ) (3 điểm)" },
+   { type:"text", question:"Chủ đề hỏi cho có: Happy Ultra Ego là biệt danh của tui, vậy nó gắn liền tới nhân vật nào mà tui cực kỳ thích trong 10 năm qua? (Gợi ý: Nhân vật trong phim hoạt hình 6 chữ, được mệnh danh là hoàng tử của 1 vùng đất nào đó) (3 điểm)" },
     { type:"image", question:"Chủ đề hành động: Nhìn hình đoán hành động của các bạn trẻ thường hay làm? (1 điểm)", image:"c.png" },
     { type:"image", question:"Chủ đề phim hiện đại: Nhìn hình đoán đây là nhân vật gì? (2 điểm)", image:"cm.jpg" }
   ],
@@ -414,7 +418,7 @@ const QUESTIONS = {
     { type:"text", question:"Chủ đề buộc phải hỏi: Ông thầy dạy AI họ và tên là gì? (3 điểm). Nếu trả lời tên thầy là 'Trần Văn A' thì sẽ được 3 điểm, nếu trả lời đúng họ 'Trần' hoặc tên 'A' hoặc tên lót 'Văn' sẽ được 1 điểm, trả lời sai sẽ không được điểm nào." },
     { type:"image", question:"Chủ đề âm nhạc: Nhìn hình đoán tên bài hát? (2 điểm)", image:"kbg.jpg" },
     { type:"image", question:"Chủ đề gameshow: Nhìn hình đoán tên chương trình? (1 điểm)", image:"altp.png]" },
-    { type:"text", question:"Chủ đề hỏi cho có: Happy Ultra Ego là biệt danh của tui, vậy nó gắn liền tới nhân vật nào mà tui cực kỳ thích trong 10 năm qua? (Gợi ý: Nhân vật trong phim hoạt hình 6 chữ) (3 điểm)" },
+   { type:"text", question:"Chủ đề hỏi cho có: Happy Ultra Ego là biệt danh của tui, vậy nó gắn liền tới nhân vật nào mà tui cực kỳ thích trong 10 năm qua? (Gợi ý: Nhân vật trong phim hoạt hình 6 chữ, được mệnh danh là hoàng tử của 1 vùng đất nào đó) (3 điểm)" },
     { type:"image", question:"Chủ đề hành động: Nhìn hình đoán hành động của các bạn trẻ thường hay làm? (1 điểm)", image:"c.png" },
     { type:"image", question:"Chủ đề phim hiện đại: Nhìn hình đoán đây là nhân vật gì? (2 điểm)", image:"cm.jpg" }
   ],
@@ -436,35 +440,45 @@ const QUESTIONS = {
     { type:"text", question:"Chủ đề buộc phải hỏi: Ông thầy dạy AI họ và tên là gì? (3 điểm). Nếu trả lời tên thầy là 'Trần Văn A' thì sẽ được 3 điểm, nếu trả lời đúng họ 'Trần' hoặc tên 'A' hoặc tên lót 'Văn' sẽ được 1 điểm, trả lời sai sẽ không được điểm nào." },
     { type:"image", question:"Chủ đề âm nhạc: Nhìn hình đoán tên bài hát? (2 điểm)", image:"kbg.jpg" },
     { type:"image", question:"Chủ đề gameshow: Nhìn hình đoán tên chương trình? (1 điểm)", image:"altp.png]" },
-    { type:"text", question:"Chủ đề hỏi cho có: Happy Ultra Ego là biệt danh của tui, vậy nó gắn liền tới nhân vật nào mà tui cực kỳ thích trong 10 năm qua? (Gợi ý: Nhân vật trong phim hoạt hình 6 chữ) (3 điểm)" },
+   { type:"text", question:"Chủ đề hỏi cho có: Happy Ultra Ego là biệt danh của tui, vậy nó gắn liền tới nhân vật nào mà tui cực kỳ thích trong 10 năm qua? (Gợi ý: Nhân vật trong phim hoạt hình 6 chữ, được mệnh danh là hoàng tử của 1 vùng đất nào đó) (3 điểm)" },
     { type:"image", question:"Chủ đề hành động: Nhìn hình đoán hành động của các bạn trẻ thường hay làm? (1 điểm)", image:"c.png" },
     { type:"image", question:"Chủ đề phim hiện đại: Nhìn hình đoán đây là nhân vật gì? (2 điểm)", image:"cm.jpg" }
   ],
   10: [
-    { type:"text", question:"Chủ đề IQ: Một con vịt đứng trước 2 con vịt, sau 2 con vịt và ở giữa 2 con vịt. Hỏi có bao nhiêu con vịt? (2 điểm)" },
-    { type:"image", question:"Chủ đề văn học: Nhìn hình đoán câu ca dao, tục ngữ (2 điểm)", image:"3m1l.png" },
-    { type:"text", question:"Chủ đề lịch sử: Ai là vị vua cuối cùng của triều Nguyễn? (1 điểm)", options:["Bảo Đại","Thành Thái","Duy Tân","Khải Định"], answer:0 },
-    { type:"text", question:"Chủ đề địa lý: Con sông dài nhất Việt Nam là sông nào? (1 điểm)", options:["Sông Hồng","Sông Đà","Sông Mã","Sông Mekong"] },
-    { type:"text", question:"Chủ đề đạo đức: Hành vi nào sau đây là vi phạm pháp luật? (1 điểm)", options:["Tố giác tội phạm","Làm đúng quy định của pháp luật","Trộm cắp","Đi đúng làn đường khi tham gia giao thông"] },
-    { type:"video", question:"Chủ đề em bé tập đếm: Hãy lắng nghe đoạn nhạc và cho biết có bao nhiêu từ? (3 điểm)", videoFile:"ba.mp4", startTime:77, playDuration:15 },
-    { type:"text", question:"Chủ đề toán: Một số có 2 chữ số. Khi đảo chữ số thì tăng thêm 27. Tìm số đó? (2 điểm)",},
-    { type:"text", question:"Chủ đề AI: Hãy kể tên một công cụ AI ở Việt Nam mà bạn biết? (1 điểm)" },
-    { type:"text", question:"Chủ đề sinh học: Hãy kể 1 loại bệnh mà do Nhiễm sắc thể gây ra? (3 điểm)" },
-    { type:"text", question:"Chủ đề hóa học: Hãy viết 1 công thức hóa học của muối ăn(1 điểm)" },
-    { type:"text", question:"Chủ đề vật lý: Vật nào dẫn điện tốt nhất? (1 điểm)", options:["Gỗ","Nhựa","Kim loại","Cao su"] },
-    { type:"image", question:"Chủ đề truyện cổ tích: Nhìn hình đoán truyện gì? (2 điểm)", image:"ck.png" },
-    { type:"image", question:"Chủ đề phim hoạt hình: Nhìn hình tên nhân vật? (2 điểm)", image:"tc.jpg" },
-    { type:"text", question:"Chủ đề tiếng anh: Hãy cho biết có từ tiếng anh nào bắt đầu chữ X___ (VD: X-Men) (2 điểm)" },
-    { type:"text", question:"Chủ đề buộc phải hỏi: Ông thầy dạy AI họ và tên là gì? (3 điểm). Nếu trả lời tên thầy là 'Trần Văn A' thì sẽ được 3 điểm, nếu trả lời đúng họ 'Trần' hoặc tên 'A' hoặc tên lót 'Văn' sẽ được 1 điểm, trả lời sai sẽ không được điểm nào." },
-    { type:"image", question:"Chủ đề âm nhạc: Nhìn hình đoán tên bài hát? (2 điểm)", image:"kbg.jpg" },
-    { type:"image", question:"Chủ đề gameshow: Nhìn hình đoán tên chương trình? (1 điểm)", image:"altp.png]" },
-    { type:"text", question:"Chủ đề hỏi cho có: Happy Ultra Ego là biệt danh của tui, vậy nó gắn liền tới nhân vật nào mà tui cực kỳ thích trong 10 năm qua? (Gợi ý: Nhân vật trong phim hoạt hình 6 chữ) (3 điểm)" },
-    { type:"image", question:"Chủ đề hành động: Nhìn hình đoán hành động của các bạn trẻ thường hay làm? (1 điểm)", image:"c.png" },
-    { type:"image", question:"Chủ đề phim hiện đại: Nhìn hình đoán đây là nhân vật gì? (2 điểm)", image:"cm.jpg" }
+   { type:"image", question:"Nhìn hình đoán đây là nhân vật gì?", image:"cm.jpg" },
+   { type:"image", question:"Nhìn hình đoán tên phim?", image:"ck.png" },
+   { type:"image", question:"Nhìn hình đoán tên nhân vật?", image:"tc.jpg" },
+   { type:"image", question:"Nhìn hình đoán tên nhân vật?", image:"natra.jpg" },
+   { type:"image", question:"Nhìn hình đoán tên phim?", image:"bubuchacha.jpg" },
+   { type:"image", question:"Nhìn hình đoán tên phim?", image:"linhcuuhoasam.jpg" },
+   { type:"image", question:"Nhìn hình đoán tên phim?", image:"nhungnangtienwinxxinhdep.jpg" },
+   { type:"image", question:"Nhìn hình đoán tên con mèo trên tên gì?", image:"kuro.jpg" },
+   { type:"image", question:"Nhìn hình đoán tên anh chàng đi cùng con pikachu tên gì?", image:"satoshi.jpg" },
+   { type:"image", question:"Nhìn hình đoán tên phim?", image:"congchuaori.jpg" },
+   { type:"image", question:"Nhìn hình đoán tên phim?", image:"thulinhthebai.jpg" },
+   { type:"image", question:"Nhìn hình đoán tên nhân vật chim cánh cụt?", image:"pororo.png" },
+   { type:"image", question:"Nhìn hình đoán tên nhân vật?", image:"jadoo.jpg" },
+   { type:"image", question:"Nhìn hình đoán nhân vật gấu làm nghề gì?", image:"gauxiec.png" },
+   { type:"image", question:"Nhìn hình đoán tên phim?", image:"shrek.jpg" },
+   { type:"image", question:"Nhìn hình đoán anh Lee Ji Hoon làm nghề gì?", image:"bacsi.jpg" },
+   { type:"image", question:"Nhìn hình đoán nhân vật này là ai?", image:"satang.jpg" },
+   { type:"image", question:"Nhìn hình đoán tên phim?", image:"meodihia.png" },
+   { type:"image", question:"Nhìn hình đoán tên con cá màu xanh?", image:"dory.jpg" },
+   { type:"image", question:"Nhìn hình đoán tên phim?", image:"walle.jpg" },
+   { type:"image", question:"Nhìn hình đoán tên cô gái trên?", image:"elsa.jpg" },
+   { type:"image", question:"Nhìn hình đoán tên phim?", image:"bachtuyetva7chulun.png" },
+   { type:"text", question: "Happy Ultra Ego là biệt danh của tui, vậy nó gắn liền tới nhân vật nào mà tui cực kỳ thích trong 10 năm qua? (Gợi ý: Nhân vật trong phim hoạt hình 6 chữ, được mệnh danh là hoàng tử của 1 vùng đất nào đó)" },
+   { type:"image", question:"Nhìn hình đoán tên con vật trên? (Nó có tên nhé!)", image:"simba.jpeg" },
+   { type:"image", question:"Nhìn hình đoán tên con vật trên? (Nó có tên nhé!)", image:"jack.jpg" },
+   { type:"image", question:"Nhìn hình đoán tên phim?", image:"mrbean.jpg" },
+   { type:"image", question:"Nhìn hình đoán tên phim?", image:"pocoyo.jpg" },
+   { type:"image", question:"Tên đầy đủ của nhân vật trong hình trên là gì?", image:"uzumakiboruto.jpg" },
+  { type:"image", question:"Nhìn hình đoán tên con vật trên? (Nó có tên nhé!)", image:"jerry.jpg" },
+  { type:"image", question:"Tên đầy đủ của nhân vật trong hình trên là gì?", image:"nobinobita.jpg" },
   ]
 };
 
-const TOTAL_TIME = 25;
+const TOTAL_TIME = 20;
 let currentGrade = null, currentIndex = 0, questions = [];
 let timerInterval = null, timeLeft = TOTAL_TIME, selectedOption = null;
 let isPaused = false, videoInterval = null;
