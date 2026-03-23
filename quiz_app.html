@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trắc Nghiệm Thông Minh</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f1a; --card: #151829; --card2: #1c2035;
+    --accent: #f7c948; --accent2: #ff6b6b; --accent3: #4ecdc4; --accent4: #a78bfa;
+    --text: #eef0ff; --muted: #8891b4; --border: rgba(255,255,255,0.07);
+    --timer-full: #4ecdc4; --timer-mid: #f7c948; --timer-low: #ff6b6b;
+    --radius: 20px; --shadow: 0 8px 40px rgba(0,0,0,0.5);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Nunito', sans-serif; background: var(--bg); color: var(--text);
+    min-height: 100vh; display: flex; flex-direction: column; align-items: center; overflow-x: hidden;
+  }
+  body::before {
+    content: ''; position: fixed; inset: 0;
+    background-image:
+      radial-gradient(1px 1px at 10% 20%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 30% 60%, rgba(255,255,255,0.2) 0%, transparent 100%),
+      radial-gradient(1px 1px at 70% 15%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 85% 70%, rgba(255,255,255,0.2) 0%, transparent 100%),
+      radial-gradient(2px 2px at 20% 80%, rgba(247,201,72,0.4) 0%, transparent 100%),
+      radial-gradient(2px 2px at 60% 30%, rgba(78,205,196,0.3) 0%, transparent 100%),
+      radial-gradient(600px circle at 20% 0%, rgba(167,139,250,0.08) 0%, transparent 60%),
+      radial-gradient(500px circle at 80% 100%, rgba(78,205,196,0.06) 0%, transparent 60%);
+    pointer-events: none; z-index: 0;
+  }
+  header {
+    width: 100%; max-width: 900px; padding: 32px 20px 0;
+    text-align: center; position: relative; z-index: 1;
+  }
+  .logo {
+    font-family: 'Baloo 2', cursive; font-size: 2.8rem; font-weight: 800;
+    background: linear-gradient(135deg, var(--accent), var(--accent3));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; letter-spacing: -1px;
+  }
+  .logo span { color: var(--accent2); -webkit-text-fill-color: var(--accent2); }
+  .subtitle { color: var(--muted); font-size: 1rem; margin-top: 4px; letter-spacing: 0.05em; }
+
+  .screen { display: none; width: 100%; }
+  .screen.active { display: flex; }
+
+  /* HOME */
+  #screen-home { flex-direction: column; align-items: center; padding: 40px 20px 60px; position: relative; z-index: 1; }
+  .grade-title {
+    font-family: 'Baloo 2', cursive; font-size: 1.5rem; font-weight: 700;
+    color: var(--muted); margin-bottom: 32px; text-transform: uppercase; letter-spacing: 0.15em;
+  }
+  .grade-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; width: 100%; max-width: 560px; }
+  .grade-btn {
+    background: var(--card); border: 2px solid var(--border); border-radius: var(--radius);
+    padding: 36px 20px; cursor: pointer; transition: all 0.3s cubic-bezier(0.34,1.56,0.64,1);
+    position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; gap: 10px;
+  }
+  .grade-btn::before { content: ''; position: absolute; inset: 0; opacity: 0; transition: opacity 0.3s; }
+  .grade-btn[data-grade="6"]::before { background: linear-gradient(135deg, rgba(247,201,72,0.15), transparent); }
+  .grade-btn[data-grade="7"]::before { background: linear-gradient(135deg, rgba(255,107,107,0.15), transparent); }
+  .grade-btn[data-grade="8"]::before { background: linear-gradient(135deg, rgba(78,205,196,0.15), transparent); }
+  .grade-btn[data-grade="9"]::before { background: linear-gradient(135deg, rgba(167,139,250,0.15), transparent); }
+  .grade-btn:hover { transform: translateY(-6px) scale(1.02); border-color: rgba(255,255,255,0.2); box-shadow: var(--shadow); }
+  .grade-btn:hover::before { opacity: 1; }
+  .grade-btn[data-grade="6"]:hover { border-color: var(--accent); }
+  .grade-btn[data-grade="7"]:hover { border-color: var(--accent2); }
+  .grade-btn[data-grade="8"]:hover { border-color: var(--accent3); }
+  .grade-btn[data-grade="9"]:hover { border-color: var(--accent4); }
+  .grade-icon { font-size: 2.5rem; line-height: 1; }
+  .grade-label { font-family: 'Baloo 2', cursive; font-size: 1.6rem; font-weight: 800; }
+  .grade-count { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+  .grade-btn[data-grade="6"] .grade-label { color: var(--accent); }
+  .grade-btn[data-grade="7"] .grade-label { color: var(--accent2); }
+  .grade-btn[data-grade="8"] .grade-label { color: var(--accent3); }
+  .grade-btn[data-grade="9"] .grade-label { color: var(--accent4); }
+
+  /* QUIZ */
+  #screen-quiz { flex-direction: column; align-items: center; padding: 24px 20px 60px; position: relative; z-index: 1; gap: 20px; }
+  .quiz-header {
+    width: 100%; max-width: 820px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .back-btn {
+    background: var(--card); border: 1px solid var(--border); color: var(--muted);
+    padding: 10px 18px; border-radius: 12px; cursor: pointer;
+    font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 0.9rem;
+    transition: all 0.2s; display: flex; align-items: center; gap: 6px; white-space: nowrap;
+  }
+  .back-btn:hover { background: var(--card2); color: var(--text); border-color: rgba(255,255,255,0.15); }
+
+  .quiz-info { display: flex; align-items: center; gap: 12px; flex: 1; justify-content: center; }
+  .grade-badge {
+    font-family: 'Baloo 2', cursive; font-weight: 800; font-size: 1rem;
+    padding: 6px 16px; border-radius: 50px; background: var(--card2); border: 1px solid var(--border);
+  }
+  .question-counter { color: var(--muted); font-weight: 700; font-size: 0.9rem; }
+
+  /* ===== NÚT DỪNG ===== */
+  .pause-btn {
+    background: var(--card2);
+    border: 2px solid var(--accent);
+    color: var(--accent);
+    padding: 10px 20px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-family: 'Baloo 2', cursive;
+    font-weight: 800;
+    font-size: 0.95rem;
+    transition: all 0.25s;
+    display: flex; align-items: center; gap: 7px;
+    white-space: nowrap;
+  }
+  .pause-btn:hover { background: var(--accent); color: #0d0f1a; transform: scale(1.05); }
+  .pause-btn.paused {
+    background: var(--accent); color: #0d0f1a;
+    animation: glowPulse 1s infinite alternate;
+  }
+  @keyframes glowPulse {
+    from { box-shadow: 0 0 8px rgba(247,201,72,0.3); }
+    to   { box-shadow: 0 0 22px rgba(247,201,72,0.8); }
+  }
+
+  /* PAUSE OVERLAY */
+  .pause-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(13,15,26,0.88); z-index: 200;
+    align-items: center; justify-content: center;
+    flex-direction: column; gap: 16px;
+    backdrop-filter: blur(8px);
+  }
+  .pause-overlay.show { display: flex; }
+  .pause-overlay-icon { font-size: 5rem; }
+  .pause-overlay-title {
+    font-family: 'Baloo 2', cursive; font-size: 2.2rem; font-weight: 800;
+    color: var(--accent); letter-spacing: 0.05em;
+  }
+  .pause-overlay-sub { color: var(--muted); font-size: 0.95rem; }
+  .resume-btn {
+    background: linear-gradient(135deg, var(--accent), #f59e0b);
+    color: #0d0f1a; border: none; padding: 15px 40px; border-radius: 50px;
+    font-family: 'Baloo 2', cursive; font-size: 1.1rem; font-weight: 800;
+    cursor: pointer; margin-top: 10px;
+    transition: all 0.3s cubic-bezier(0.34,1.56,0.64,1);
+  }
+  .resume-btn:hover { transform: scale(1.07); box-shadow: 0 8px 30px rgba(247,201,72,0.5); }
+  .pause-time-display {
+    font-family: 'Baloo 2', cursive; font-size: 1.1rem;
+    color: var(--accent3); font-weight: 700;
+  }
+
+  /* TIMER */
+  .timer-wrap { width: 100%; max-width: 820px; }
+  .timer-bar-bg { background: rgba(255,255,255,0.06); border-radius: 999px; height: 10px; overflow: hidden; }
+  .timer-bar { height: 100%; border-radius: 999px; transition: width 1s linear, background-color 0.5s; background: var(--timer-full); }
+  .timer-display { display: flex; align-items: center; justify-content: flex-end; gap: 6px; margin-top: 6px; }
+  .timer-number {
+    font-family: 'Baloo 2', cursive; font-size: 1.6rem; font-weight: 800;
+    line-height: 1; min-width: 42px; text-align: right; transition: color 0.5s; color: var(--timer-full);
+  }
+  .timer-label { color: var(--muted); font-size: 0.8rem; font-weight: 600; }
+
+  /* QUESTION CARD */
+  .question-card {
+    width: 100%; max-width: 820px; background: var(--card); border: 1px solid var(--border);
+    border-radius: 24px; padding: 36px; box-shadow: var(--shadow); position: relative; overflow: hidden;
+    animation: slideIn 0.4s cubic-bezier(0.34,1.56,0.64,1);
+  }
+  @keyframes slideIn { from { opacity:0; transform:translateY(30px) scale(0.97); } to { opacity:1; transform:none; } }
+  .question-card::before {
+    content:''; position:absolute; top:0; left:0; right:0; height:3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent3)); border-radius:24px 24px 0 0;
+  }
+  .q-type-badge {
+    display:inline-flex; align-items:center; gap:6px;
+    background:rgba(255,255,255,0.05); border:1px solid var(--border);
+    border-radius:8px; padding:4px 12px; font-size:0.75rem; font-weight:700;
+    color:var(--muted); text-transform:uppercase; letter-spacing:0.1em; margin-bottom:16px;
+  }
+  .question-text {
+    font-family:'Baloo 2',cursive; font-size:1.35rem; font-weight:700;
+    line-height:1.5; color:var(--text); margin-bottom:20px;
+  }
+  .q-image {
+    width:100%; max-height:300px; object-fit:contain; border-radius:14px;
+    margin-bottom:20px; border:1px solid var(--border); background:rgba(0,0,0,0.3);
+  }
+
+  /* YouTube */
+  .yt-thumb-wrap { position:relative; border-radius:14px; overflow:hidden; margin-bottom:20px; border:1px solid var(--border); background:#000; cursor:pointer; }
+  .yt-thumb-wrap img { width:100%; display:block; opacity:0.85; transition:opacity 0.2s; }
+  .yt-thumb-wrap:hover img { opacity:0.6; }
+  .yt-play-btn {
+    position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+    background:rgba(255,0,0,0.9); border:none; border-radius:14px; padding:14px 28px;
+    color:#fff; font-family:'Baloo 2',cursive; font-size:1rem; font-weight:800;
+    cursor:pointer; display:flex; align-items:center; gap:8px;
+    transition:all 0.2s; white-space:nowrap; box-shadow:0 4px 20px rgba(0,0,0,0.5);
+  }
+  .yt-play-btn:hover { background:#ff0000; transform:translate(-50%,-50%) scale(1.06); }
+  .yt-note {
+    font-size:0.78rem; color:var(--muted); margin-bottom:14px;
+    display:flex; align-items:center; gap:5px;
+    background:rgba(255,255,255,0.03); border:1px solid var(--border); border-radius:8px; padding:7px 12px;
+  }
+  .yt-embed-wrap { position:relative; padding-bottom:56.25%; height:0; border-radius:14px; overflow:hidden; margin-bottom:20px; border:1px solid var(--border); }
+  .yt-embed-wrap iframe { position:absolute; top:0; left:0; width:100%; height:100%; border:none; }
+
+  /* Local video */
+  .local-video-wrap { position:relative; border-radius:14px; overflow:hidden; margin-bottom:20px; border:1px solid var(--border); background:#000; }
+  .local-video-wrap video { width:100%; display:block; max-height:300px; object-fit:contain; background:#000; }
+  .video-info-bar { display:flex; align-items:center; justify-content:space-between; background:rgba(0,0,0,0.5); padding:8px 14px; font-size:0.8rem; color:var(--muted); font-weight:600; }
+  .video-progress-mini { height:3px; background:rgba(255,255,255,0.1); border-radius:99px; overflow:hidden; }
+  .video-progress-fill { height:100%; background:var(--accent3); border-radius:99px; transition:width 0.5s linear; }
+
+  /* Audio */
+  .audio-player { width:100%; accent-color:var(--accent3); margin-bottom:20px; border-radius:12px; background:rgba(0,0,0,0.3); padding:10px; border:1px solid var(--border); }
+  audio { width:100%; }
+  .audio-label { font-size:0.85rem; color:var(--muted); margin-bottom:8px; display:flex; align-items:center; gap:6px; }
+
+  /* Options */
+  .options-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:8px; }
+  .option-btn {
+    background:rgba(255,255,255,0.04); border:1.5px solid rgba(255,255,255,0.1);
+    border-radius:14px; padding:16px 18px; color:var(--text);
+    font-family:'Nunito',sans-serif; font-size:0.95rem; font-weight:600;
+    cursor:pointer; text-align:left; transition:all 0.2s;
+    display:flex; align-items:flex-start; gap:10px; line-height:1.4;
+  }
+  .option-btn:hover { background:rgba(255,255,255,0.08); border-color:rgba(255,255,255,0.2); transform:translateX(3px); }
+  .option-btn.selected { background:rgba(78,205,196,0.15); border-color:var(--accent3); color:var(--accent3); }
+  .opt-letter {
+    width:26px; height:26px; border-radius:50%; background:rgba(255,255,255,0.08);
+    display:flex; align-items:center; justify-content:center;
+    font-weight:800; font-size:0.8rem; flex-shrink:0; margin-top:1px;
+  }
+  .option-btn.selected .opt-letter { background:var(--accent3); color:#0d0f1a; }
+
+  /* END */
+  #screen-end { flex-direction:column; align-items:center; justify-content:center; padding:60px 20px; text-align:center; position:relative; z-index:1; gap:20px; min-height:60vh; }
+  .end-emoji { font-size:5rem; animation:bounce 1s infinite alternate; }
+  @keyframes bounce { from{transform:translateY(0);} to{transform:translateY(-12px);} }
+  .end-title {
+    font-family:'Baloo 2',cursive; font-size:2.2rem; font-weight:800;
+    background:linear-gradient(135deg,var(--accent),var(--accent3));
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+  }
+  .end-sub { color:var(--muted); font-size:1rem; }
+  .restart-btn {
+    background:linear-gradient(135deg,var(--accent),#f59e0b); color:#0d0f1a; border:none;
+    padding:16px 40px; border-radius:50px; font-family:'Baloo 2',cursive; font-size:1.1rem; font-weight:800;
+    cursor:pointer; transition:all 0.3s cubic-bezier(0.34,1.56,0.64,1); margin-top:10px;
+  }
+  .restart-btn:hover { transform:scale(1.06); box-shadow:0 8px 30px rgba(247,201,72,0.4); }
+
+  @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.5;} }
+  .timer-urgent { animation:pulse 0.6s infinite; }
+
+  @media (max-width:600px) {
+    .logo{font-size:2rem;} .grade-grid{grid-template-columns:1fr 1fr;gap:12px;}
+    .grade-btn{padding:24px 12px;} .grade-label{font-size:1.3rem;}
+    .options-grid{grid-template-columns:1fr;} .question-card{padding:24px 18px;}
+    .question-text{font-size:1.1rem;} .pause-btn .btn-label{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Quiz<span>★</span>School</div>
+  <div class="subtitle">Trắc nghiệm vui — Học thật giỏi!</div>
+</header>
+
+<!-- PAUSE OVERLAY -->
+<div class="pause-overlay" id="pause-overlay">
+  <div class="pause-overlay-icon">⏸️</div>
+  <div class="pause-overlay-title">Đã Tạm Dừng</div>
+  <div class="pause-time-display" id="pause-time-display">Còn lại: 25 giây</div>
+  <div class="pause-overlay-sub">Nhấn tiếp tục để đếm ngược trở lại</div>
+  <button class="resume-btn" onclick="togglePause()">▶ Tiếp tục</button>
+</div>
+
+<!-- HOME -->
+<div id="screen-home" class="screen active">
+  <div class="grade-title">Chọn Lớp Học</div>
+  <div class="grade-grid">
+    <button class="grade-btn" data-grade="6" onclick="startQuiz(6)">
+      <div class="grade-icon">🌱</div>
+      <div class="grade-label">Lớp 6</div>
+      <div class="grade-count" id="count-6">0 câu hỏi</div>
+    </button>
+    <button class="grade-btn" data-grade="7" onclick="startQuiz(7)">
+      <div class="grade-icon">🔥</div>
+      <div class="grade-label">Lớp 7</div>
+      <div class="grade-count" id="count-7">0 câu hỏi</div>
+    </button>
+    <button class="grade-btn" data-grade="8" onclick="startQuiz(8)">
+      <div class="grade-icon">⚡</div>
+      <div class="grade-label">Lớp 8</div>
+      <div class="grade-count" id="count-8">0 câu hỏi</div>
+    </button>
+    <button class="grade-btn" data-grade="9" onclick="startQuiz(9)">
+      <div class="grade-icon">🏆</div>
+      <div class="grade-label">Lớp 9</div>
+      <div class="grade-count" id="count-9">0 câu hỏi</div>
+    </button>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div id="screen-quiz" class="screen">
+  <div class="quiz-header">
+    <button class="back-btn" onclick="goHome()">← Quay lại</button>
+    <div class="quiz-info">
+      <span class="grade-badge" id="grade-badge">Lớp 6</span>
+      <span class="question-counter" id="q-counter">Câu 1 / 5</span>
+    </div>
+    <!-- NÚT DỪNG / TIẾP TỤC -->
+    <button class="pause-btn" id="pause-btn" onclick="togglePause()">
+      <span id="pause-icon">⏸</span>
+      <span class="btn-label" id="pause-label">Dừng lại</span>
+    </button>
+  </div>
+
+  <div class="timer-wrap">
+    <div class="timer-bar-bg">
+      <div class="timer-bar" id="timer-bar"></div>
+    </div>
+    <div class="timer-display">
+      <div class="timer-number" id="timer-number">25</div>
+      <div class="timer-label">giây</div>
+    </div>
+  </div>
+
+  <div class="question-card" id="question-card"></div>
+</div>
+
+<!-- END -->
+<div id="screen-end" class="screen">
+  <div class="end-emoji">🎉</div>
+  <div class="end-title">Hoàn thành rồi!</div>
+  <div class="end-sub" id="end-msg">Bạn đã trả lời xong tất cả câu hỏi.</div>
+  <button class="restart-btn" onclick="goHome()">🔄 Chơi lại</button>
+</div>
+
+<script>
+const QUESTIONS = {
+  6: [
+    { type:"text", question:"Chủ đề IQ: Một con vịt đứng trước 2 con vịt, sau 2 con vịt và ở giữa 2 con vịt. Hỏi có bao nhiêu con vịt? (2 điểm)" },
+    { type:"image", question:"Chủ đề văn học: Nhìn hình đoán câu ca dao, tục ngữ (2 điểm)", image:"3m1l.png" },
+    { type:"text", question:"Chủ đề lịch sử: Ai là vị vua cuối cùng của triều Nguyễn? (1 điểm)", options:["Bảo Đại","Thành Thái","Duy Tân","Khải Định"], answer:0 },
+    { type:"text", question:"Chủ đề địa lý: Quốc gia nào có diện tích lớn nhất thế giới? (1 điểm)", options:["Mỹ","Nga","Trung Quốc","Việt Nam"] },
+    { type:"text", question:"Chủ đề đạo đức: Hành vi nào sau đây là vi phạm pháp luật? (1 điểm)", options:["Tố giác tội phạm","Làm đúng quy định của pháp luật","Trộm cắp","Đi đúng làn đường khi tham gia giao thông"] },
+    { type:"video", question:"Chủ đề em bé tập đếm: Hãy lắng nghe đoạn nhạc và cho biết có bao nhiêu từ? (3 điểm)", videoFile:"ba.mp4", startTime:77, playDuration:15 },
+    { type:"text", question:"Chủ đề toán: Số nào chia hết cho 3? (1 điểm)", options:["1000093","1000094","1000095","1000096"] },
+    { type:"text", question:"Chủ đề AI: Hãy kể tên một công cụ AI ở Việt Nam mà bạn biết? (1 điểm)" },
+    { type:"text", question:"Chủ đề sinh học: Hãy kể 1 loại bệnh mà do Nhiễm sắc thể gây ra? (3 điểm)" },
+    { type:"text", question:"Chủ đề hóa học: Hãy viết 1 công thức hóa học của nước (1 điểm)" },
+    { type:"text", question:"Chủ đề vật lý: Vật nào dẫn điện tốt nhất? (2 điểm)", options:["Gỗ","Nhựa","Kim loại","Cao su"] },
+    { type:"image", question:"Chủ đề truyện cổ tích: Nhìn hình đoán truyện gì? (2 điểm)", image:"ck.png" },
+    { type:"image", question:"Chủ đề phim hoạt hình: Nhìn hình tên nhân vật? (2 điểm)", image:"tc.jpg" },
+    { type:"text", question:"Chủ đề tiếng anh: She has two ___? (1 điểm)", options:["child","childs","children","childrens"] },
+    { type:"text", question:"Chủ đề buộc phải hỏi: Ông thầy dạy AI họ và tên là gì? (3 điểm). Nếu trả lời tên thầy là 'Trần Văn A' thì sẽ được 3 điểm, nếu trả lời đúng họ 'Trần' hoặc tên 'A' hoặc tên lót 'Văn' sẽ được 1 điểm, trả lời sai sẽ không được điểm nào." },
+    { type:"image", question:"Chủ đề âm nhạc: Nhìn hình đoán tên bài hát? (2 điểm)", image:"kbg.jpg" },
+    { type:"image", question:"Chủ đề gameshow: Nhìn hình đoán tên chương trình? (1 điểm)", image:"altp.png]" },
+    { type:"text", question:"Chủ đề hỏi cho có: Happy Ultra Ego là biệt danh của tui, vậy nó gắn liền tới nhân vật nào mà tui cực kỳ thích trong 10 năm qua? (Gợi ý: Nhân vật trong phim hoạt hình 6 chữ) (3 điểm)" },
+    { type:"image", question:"Chủ đề hành động: Nhìn hình đoán hành động của các bạn trẻ thường hay làm? (1 điểm)", image:"c.png" },
+    { type:"image", question:"Chủ đề phim hiện đại: Nhìn hình đoán đây là nhân vật gì? (2 điểm)", image:"cm.jpg" }
+  ],
+  7: [
+    { type:"video", question:"Chủ đề em bé tập đếm: Hãy lắng nghe đoạn nhạc và cho biết có bao nhiêu từ?", videoFile:"ba.mp4", startTime:77, playDuration:15 }
+  ],
+  8: [
+    { type:"text", question:"Phương trình bậc nhất một ẩn có dạng tổng quát là?", options:["ax² + bx + c = 0","ax + b = 0 (a≠0)","ax = 0","x + b = 0"], answer:1 },
+    { type:"image", question:"Nhận biết công thức hóa học trong hình: H₂O là chất gì?", image:"https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/24701-water%2C-clean%2C-drink%2C-drop-1568x1568.png/320px-24701-water%2C-clean%2C-drink%2C-drop-1568x1568.png", options:["Axit","Nước","Muối","Bazơ"], answer:1 },
+    { type:"text", question:"Đơn vị của lực trong hệ SI là gì?", options:["Kilogram","Joule","Newton","Watt"], answer:2 },
+    { type:"youtube", question:"Nghe đoạn nhạc và đoán tên bài hát thuộc thể loại nào?", youtubeId:"JGwWNGJdvx8", options:["Nhạc Pop","Nhạc Rock","Nhạc cổ điển","Hip-hop"], answer:0 },
+    { type:"text", question:"Công thức tính vận tốc là gì?", options:["v = s/t","v = s×t","v = t/s","v = s+t"], answer:0 },
+    { type:"text", question:"Tác giả của 'Truyện Kiều' là ai?", options:["Hồ Xuân Hương","Nguyễn Trãi","Nguyễn Du","Tố Hữu"], answer:2 }
+  ],
+  9: [
+    { type:"text", question:"Phương trình bậc 2: x² - 5x + 6 = 0 có nghiệm là?", options:["x=1; x=6","x=2; x=3","x=-2; x=-3","x=1; x=-6"], answer:1 },
+    { type:"image", question:"Đây là hình ảnh của hiện tượng vật lý gì?", image:"https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Lightning_in_Okinawa.jpg/320px-Lightning_in_Okinawa.jpg", options:["Cầu vồng","Sấm sét","Cực quang","Nhật thực"], answer:1 },
+    { type:"text", question:"Tốc độ ánh sáng trong chân không xấp xỉ bao nhiêu?", options:["3×10⁶ m/s","3×10⁸ m/s","3×10¹⁰ m/s","3×10⁴ m/s"], answer:1 },
+    { type:"youtube", question:"Xem clip và cho biết đây là thể loại âm nhạc nào?", youtubeId:"kffacxfA7G4", options:["Nhạc đồng quê","Nhạc Pop Mỹ","Nhạc Blues","Nhạc Latin"], answer:1 },
+    { type:"text", question:"Định lý Pythagore áp dụng cho tam giác nào?", options:["Tam giác đều","Tam giác cân","Tam giác vuông","Tam giác bất kỳ"], answer:2 },
+    { type:"text", question:"Nguyên tố có số hiệu nguyên tử = 1 là gì?", options:["Heli","Neon","Hydro","Liti"], answer:2 }
+  ]
+};
+
+const TOTAL_TIME = 25;
+let currentGrade = null, currentIndex = 0, questions = [];
+let timerInterval = null, timeLeft = TOTAL_TIME, selectedOption = null;
+let isPaused = false, videoInterval = null;
+
+function initCounts() {
+  for (let g of [6,7,8,9]) {
+    const el = document.getElementById('count-' + g);
+    if (el) el.textContent = (QUESTIONS[g]?.length || 0) + ' câu hỏi';
+  }
+}
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function startQuiz(grade) {
+  currentGrade = grade; questions = shuffle([...QUESTIONS[grade]]);
+  currentIndex = 0; selectedOption = null; isPaused = false;
+  const colors = { 6:'#f7c948', 7:'#ff6b6b', 8:'#4ecdc4', 9:'#a78bfa' };
+  const badge = document.getElementById('grade-badge');
+  badge.textContent = 'Lớp ' + grade;
+  badge.style.color = colors[grade]; badge.style.borderColor = colors[grade];
+  showScreen('screen-quiz'); showQuestion();
+}
+
+function showQuestion() {
+  if (currentIndex >= questions.length) {
+    stopTimer();
+    document.getElementById('end-msg').textContent = `Bạn đã trả lời xong ${questions.length} câu hỏi Lớp ${currentGrade}. Thật tuyệt!`;
+    showScreen('screen-end'); return;
+  }
+  const q = questions[currentIndex]; selectedOption = null;
+  isPaused = false; updatePauseBtn();
+  document.getElementById('q-counter').textContent = `Câu ${currentIndex + 1} / ${questions.length}`;
+  renderQuestion(q); startTimer();
+}
+
+// ======= PAUSE =======
+function togglePause() {
+  isPaused = !isPaused;
+  if (isPaused) {
+    clearInterval(timerInterval); timerInterval = null;
+    const vid = document.getElementById('local-vid');
+    if (vid) vid.pause();
+    document.getElementById('pause-time-display').textContent = `Còn lại: ${timeLeft} giây`;
+    document.getElementById('pause-overlay').classList.add('show');
+  } else {
+    document.getElementById('pause-overlay').classList.remove('show');
+    const vid = document.getElementById('local-vid');
+    if (vid && vid.paused) vid.play().catch(()=>{});
+    resumeTimer();
+  }
+  updatePauseBtn();
+}
+
+function updatePauseBtn() {
+  const btn = document.getElementById('pause-btn');
+  const icon = document.getElementById('pause-icon');
+  const label = document.getElementById('pause-label');
+  if (isPaused) {
+    btn.classList.add('paused'); icon.textContent = '▶'; label.textContent = 'Tiếp tục';
+  } else {
+    btn.classList.remove('paused'); icon.textContent = '⏸'; label.textContent = 'Dừng lại';
+  }
+}
+
+function resumeTimer() {
+  timerInterval = setInterval(() => {
+    timeLeft--; updateTimerUI();
+    if (timeLeft <= 0) { stopTimer(); setTimeout(nextQuestion, 400); }
+  }, 1000);
+}
+
+// ======= RENDER =======
+function renderQuestion(q) {
+  const card = document.getElementById('question-card');
+  const typeLabel = { text:'📝 Văn bản', image:'🖼️ Hình ảnh', youtube:'▶️ Video YouTube', video:'🎬 Video + Nhạc', audio:'🎵 Âm thanh' };
+  let mediaHTML = '';
+  if (q.type === 'image') {
+    mediaHTML = `<img class="q-image" src="${q.image}" alt="Hình câu hỏi" onerror="this.style.display='none'">`;
+  } else if (q.type === 'youtube') {
+    const ytId = q.youtubeId;
+    mediaHTML = `
+      <div class="yt-note">⚠️ Nếu video không tải được, nhấn nút bên dưới để xem trên YouTube</div>
+      <div class="yt-thumb-wrap" id="yt-thumb-${currentIndex}" onclick="loadYTEmbed('${ytId}',${currentIndex})">
+        <img src="https://img.youtube.com/vi/${ytId}/hqdefault.jpg" onerror="this.src='https://img.youtube.com/vi/${ytId}/0.jpg'" alt="thumbnail">
+        <button class="yt-play-btn">▶ Nhấn để phát video</button>
+      </div>
+      <div id="yt-embed-${currentIndex}"></div>
+      <div style="text-align:center;margin-bottom:14px;">
+        <a href="https://www.youtube.com/watch?v=${ytId}" target="_blank" style="color:var(--accent2);font-size:0.85rem;font-weight:700;text-decoration:none;">🔗 Mở trực tiếp trên YouTube ↗</a>
+      </div>`;
+  } else if (q.type === 'video') {
+    const start = q.startTime || 0, dur = q.playDuration || 25;
+    const mm = String(Math.floor(start/60)).padStart(2,'0'), ss = String(start%60).padStart(2,'0');
+    mediaHTML = `
+      <div class="local-video-wrap">
+        <video id="local-vid" preload="auto"><source src="${q.videoFile}" type="video/mp4">Trình duyệt không hỗ trợ video.</video>
+        <div class="video-progress-mini"><div class="video-progress-fill" id="vid-prog" style="width:0%"></div></div>
+        <div class="video-info-bar"><span>▶ Bắt đầu từ: ${mm}:${ss}</span><span id="vid-time-left">⏱ ${dur}s</span></div>
+      </div>`;
+  } else if (q.type === 'audio') {
+    mediaHTML = `<div class="audio-player"><div class="audio-label">🎵 Nghe đoạn âm thanh bên dưới:</div><audio controls><source src="${q.audioUrl}" type="audio/mpeg"></audio></div>`;
+  }
+
+  const optLetters = ['A','B','C','D'];
+  const optionsHTML = (q.options||[]).map((opt,i) => `
+    <button class="option-btn" id="opt-${i}" onclick="selectOption(${i})">
+      <span class="opt-letter">${optLetters[i]}</span><span>${opt}</span>
+    </button>`).join('');
+
+  card.innerHTML = `
+    <div class="q-type-badge">${typeLabel[q.type]||'📝 Câu hỏi'}</div>
+    <div class="question-text">${q.question}</div>
+    ${mediaHTML}
+    ${q.options ? `<div class="options-grid">${optionsHTML}</div>` : ''}
+  `;
+  card.style.animation = 'none'; card.offsetHeight;
+  card.style.animation = 'slideIn 0.4s cubic-bezier(0.34,1.56,0.64,1)';
+
+  if (q.type === 'video') {
+    const start = q.startTime||0, dur = q.playDuration||25;
+    if (videoInterval) { clearInterval(videoInterval); videoInterval = null; }
+    setTimeout(() => {
+      const vid = document.getElementById('local-vid');
+      if (!vid) return;
+      vid.currentTime = start; vid.play().catch(()=>{});
+      let elapsed = 0;
+      videoInterval = setInterval(() => {
+        if (isPaused) return;
+        elapsed++;
+        const pct = (elapsed/dur)*100;
+        const prog = document.getElementById('vid-prog');
+        const tl = document.getElementById('vid-time-left');
+        if (prog) prog.style.width = pct + '%';
+        if (tl) tl.textContent = '⏱ ' + Math.max(0, dur-elapsed) + 's';
+        if (elapsed >= dur) { clearInterval(videoInterval); videoInterval = null; vid.pause(); }
+      }, 1000);
+    }, 300);
+  }
+}
+
+function selectOption(idx) {
+  if (selectedOption !== null) return;
+  selectedOption = idx;
+  document.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+  const chosen = document.getElementById('opt-' + idx);
+  if (chosen) chosen.classList.add('selected');
+}
+
+function startTimer() {
+  stopTimer(); timeLeft = TOTAL_TIME; updateTimerUI(); resumeTimer();
+}
+
+function updateTimerUI() {
+  const pct = (timeLeft/TOTAL_TIME)*100;
+  const bar = document.getElementById('timer-bar'), num = document.getElementById('timer-number');
+  bar.style.width = pct + '%';
+  const color = pct>50 ? 'var(--timer-full)' : pct>25 ? 'var(--timer-mid)' : 'var(--timer-low)';
+  bar.style.backgroundColor = color; num.style.color = color; num.textContent = timeLeft;
+  if (timeLeft<=5) num.classList.add('timer-urgent'); else num.classList.remove('timer-urgent');
+}
+
+function nextQuestion() {
+  if (videoInterval) { clearInterval(videoInterval); videoInterval = null; }
+  currentIndex++; showQuestion();
+}
+
+function stopTimer() { if (timerInterval) { clearInterval(timerInterval); timerInterval = null; } }
+
+function goHome() {
+  stopTimer();
+  if (videoInterval) { clearInterval(videoInterval); videoInterval = null; }
+  isPaused = false;
+  document.getElementById('pause-overlay').classList.remove('show');
+  showScreen('screen-home');
+}
+
+function shuffle(arr) {
+  for (let i=arr.length-1; i>0; i--) {
+    const j=Math.floor(Math.random()*(i+1)); [arr[i],arr[j]]=[arr[j],arr[i]];
+  }
+  return arr;
+}
+
+function loadYTEmbed(ytId, idx) {
+  const thumb = document.getElementById('yt-thumb-'+idx);
+  const embedDiv = document.getElementById('yt-embed-'+idx);
+  if (thumb) thumb.style.display = 'none';
+  if (embedDiv) embedDiv.innerHTML = `<div class="yt-embed-wrap"><iframe src="https://www.youtube.com/embed/${ytId}?autoplay=1&rel=0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`;
+}
+
+initCounts();
+</script>
+</body>
+</html>
