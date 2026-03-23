@@ -306,6 +306,11 @@
       <div class="grade-label">Lớp 9</div>
       <div class="grade-count" id="count-9">0 câu hỏi</div>
     </button>
+    <button class="grade-btn" data-grade="10" onclick="startQuiz(10)">
+      <div class="grade-icon">🎵</div>
+      <div class="grade-label">Âm nhạc</div>
+      <div class="grade-count" id="count-10">0 câu hỏi</div>
+    </button>
   </div>
 </div>
 
@@ -370,23 +375,92 @@ const QUESTIONS = {
     { type:"image", question:"Chủ đề phim hiện đại: Nhìn hình đoán đây là nhân vật gì? (2 điểm)", image:"cm.jpg" }
   ],
   7: [
-    { type:"video", question:"Chủ đề em bé tập đếm: Hãy lắng nghe đoạn nhạc và cho biết có bao nhiêu từ?", videoFile:"ba.mp4", startTime:77, playDuration:15 }
+    { type:"text", question:"Chủ đề IQ: Một con vịt đứng trước 2 con vịt, sau 2 con vịt và ở giữa 2 con vịt. Hỏi có bao nhiêu con vịt? (2 điểm)" },
+    { type:"image", question:"Chủ đề văn học: Nhìn hình đoán câu ca dao, tục ngữ (2 điểm)", image:"3m1l.png" },
+    { type:"text", question:"Chủ đề lịch sử: Ai là vị vua cuối cùng của triều Nguyễn? (1 điểm)", options:["Bảo Đại","Thành Thái","Duy Tân","Khải Định"], answer:0 },
+    { type:"text", question:"Chủ đề địa lý: Con sông dài nhất Việt Nam là sông nào? (1 điểm)", options:["Sông Hồng","Sông Đà","Sông Mã","Sông Mekong"] },
+    { type:"text", question:"Chủ đề đạo đức: Hành vi nào sau đây là vi phạm pháp luật? (1 điểm)", options:["Tố giác tội phạm","Làm đúng quy định của pháp luật","Trộm cắp","Đi đúng làn đường khi tham gia giao thông"] },
+    { type:"video", question:"Chủ đề em bé tập đếm: Hãy lắng nghe đoạn nhạc và cho biết có bao nhiêu từ? (3 điểm)", videoFile:"ba.mp4", startTime:77, playDuration:15 },
+    { type:"text", question:"Chủ đề toán: Một số có 2 chữ số. Khi đảo chữ số thì tăng thêm 27. Tìm số đó? (2 điểm)",},
+    { type:"text", question:"Chủ đề AI: Hãy kể tên một công cụ AI ở Việt Nam mà bạn biết? (1 điểm)" },
+    { type:"text", question:"Chủ đề sinh học: Hãy kể 1 loại bệnh mà do Nhiễm sắc thể gây ra? (3 điểm)" },
+    { type:"text", question:"Chủ đề hóa học: Hãy viết 1 công thức hóa học của muối ăn(1 điểm)" },
+    { type:"text", question:"Chủ đề vật lý: Vật nào dẫn điện tốt nhất? (1 điểm)", options:["Gỗ","Nhựa","Kim loại","Cao su"] },
+    { type:"image", question:"Chủ đề truyện cổ tích: Nhìn hình đoán truyện gì? (2 điểm)", image:"ck.png" },
+    { type:"image", question:"Chủ đề phim hoạt hình: Nhìn hình tên nhân vật? (2 điểm)", image:"tc.jpg" },
+    { type:"text", question:"Chủ đề tiếng anh: Hãy cho biết có từ tiếng anh nào bắt đầu chữ X___ (VD: X-Men) (2 điểm)" },
+    { type:"text", question:"Chủ đề buộc phải hỏi: Ông thầy dạy AI họ và tên là gì? (3 điểm). Nếu trả lời tên thầy là 'Trần Văn A' thì sẽ được 3 điểm, nếu trả lời đúng họ 'Trần' hoặc tên 'A' hoặc tên lót 'Văn' sẽ được 1 điểm, trả lời sai sẽ không được điểm nào." },
+    { type:"image", question:"Chủ đề âm nhạc: Nhìn hình đoán tên bài hát? (2 điểm)", image:"kbg.jpg" },
+    { type:"image", question:"Chủ đề gameshow: Nhìn hình đoán tên chương trình? (1 điểm)", image:"altp.png]" },
+    { type:"text", question:"Chủ đề hỏi cho có: Happy Ultra Ego là biệt danh của tui, vậy nó gắn liền tới nhân vật nào mà tui cực kỳ thích trong 10 năm qua? (Gợi ý: Nhân vật trong phim hoạt hình 6 chữ) (3 điểm)" },
+    { type:"image", question:"Chủ đề hành động: Nhìn hình đoán hành động của các bạn trẻ thường hay làm? (1 điểm)", image:"c.png" },
+    { type:"image", question:"Chủ đề phim hiện đại: Nhìn hình đoán đây là nhân vật gì? (2 điểm)", image:"cm.jpg" }
   ],
   8: [
-    { type:"text", question:"Phương trình bậc nhất một ẩn có dạng tổng quát là?", options:["ax² + bx + c = 0","ax + b = 0 (a≠0)","ax = 0","x + b = 0"], answer:1 },
-    { type:"image", question:"Nhận biết công thức hóa học trong hình: H₂O là chất gì?", image:"https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/24701-water%2C-clean%2C-drink%2C-drop-1568x1568.png/320px-24701-water%2C-clean%2C-drink%2C-drop-1568x1568.png", options:["Axit","Nước","Muối","Bazơ"], answer:1 },
-    { type:"text", question:"Đơn vị của lực trong hệ SI là gì?", options:["Kilogram","Joule","Newton","Watt"], answer:2 },
-    { type:"youtube", question:"Nghe đoạn nhạc và đoán tên bài hát thuộc thể loại nào?", youtubeId:"JGwWNGJdvx8", options:["Nhạc Pop","Nhạc Rock","Nhạc cổ điển","Hip-hop"], answer:0 },
-    { type:"text", question:"Công thức tính vận tốc là gì?", options:["v = s/t","v = s×t","v = t/s","v = s+t"], answer:0 },
-    { type:"text", question:"Tác giả của 'Truyện Kiều' là ai?", options:["Hồ Xuân Hương","Nguyễn Trãi","Nguyễn Du","Tố Hữu"], answer:2 }
+   { type:"text", question:"Chủ đề IQ: Một con vịt đứng trước 2 con vịt, sau 2 con vịt và ở giữa 2 con vịt. Hỏi có bao nhiêu con vịt? (2 điểm)" },
+    { type:"image", question:"Chủ đề văn học: Nhìn hình đoán câu ca dao, tục ngữ (2 điểm)", image:"3m1l.png" },
+    { type:"text", question:"Chủ đề lịch sử: Ai là vị vua cuối cùng của triều Nguyễn? (1 điểm)", options:["Bảo Đại","Thành Thái","Duy Tân","Khải Định"], answer:0 },
+    { type:"text", question:"Chủ đề địa lý: Con sông dài nhất Việt Nam là sông nào? (1 điểm)", options:["Sông Hồng","Sông Đà","Sông Mã","Sông Mekong"] },
+    { type:"text", question:"Chủ đề đạo đức: Hành vi nào sau đây là vi phạm pháp luật? (1 điểm)", options:["Tố giác tội phạm","Làm đúng quy định của pháp luật","Trộm cắp","Đi đúng làn đường khi tham gia giao thông"] },
+    { type:"video", question:"Chủ đề em bé tập đếm: Hãy lắng nghe đoạn nhạc và cho biết có bao nhiêu từ? (3 điểm)", videoFile:"ba.mp4", startTime:77, playDuration:15 },
+    { type:"text", question:"Chủ đề toán: Một số có 2 chữ số. Khi đảo chữ số thì tăng thêm 27. Tìm số đó? (2 điểm)",},
+    { type:"text", question:"Chủ đề AI: Hãy kể tên một công cụ AI ở Việt Nam mà bạn biết? (1 điểm)" },
+    { type:"text", question:"Chủ đề sinh học: Hãy kể 1 loại bệnh mà do Nhiễm sắc thể gây ra? (3 điểm)" },
+    { type:"text", question:"Chủ đề hóa học: Hãy viết 1 công thức hóa học của muối ăn(1 điểm)" },
+    { type:"text", question:"Chủ đề vật lý: Vật nào dẫn điện tốt nhất? (1 điểm)", options:["Gỗ","Nhựa","Kim loại","Cao su"] },
+    { type:"image", question:"Chủ đề truyện cổ tích: Nhìn hình đoán truyện gì? (2 điểm)", image:"ck.png" },
+    { type:"image", question:"Chủ đề phim hoạt hình: Nhìn hình tên nhân vật? (2 điểm)", image:"tc.jpg" },
+    { type:"text", question:"Chủ đề tiếng anh: Hãy cho biết có từ tiếng anh nào bắt đầu chữ X___ (VD: X-Men) (2 điểm)" },
+    { type:"text", question:"Chủ đề buộc phải hỏi: Ông thầy dạy AI họ và tên là gì? (3 điểm). Nếu trả lời tên thầy là 'Trần Văn A' thì sẽ được 3 điểm, nếu trả lời đúng họ 'Trần' hoặc tên 'A' hoặc tên lót 'Văn' sẽ được 1 điểm, trả lời sai sẽ không được điểm nào." },
+    { type:"image", question:"Chủ đề âm nhạc: Nhìn hình đoán tên bài hát? (2 điểm)", image:"kbg.jpg" },
+    { type:"image", question:"Chủ đề gameshow: Nhìn hình đoán tên chương trình? (1 điểm)", image:"altp.png]" },
+    { type:"text", question:"Chủ đề hỏi cho có: Happy Ultra Ego là biệt danh của tui, vậy nó gắn liền tới nhân vật nào mà tui cực kỳ thích trong 10 năm qua? (Gợi ý: Nhân vật trong phim hoạt hình 6 chữ) (3 điểm)" },
+    { type:"image", question:"Chủ đề hành động: Nhìn hình đoán hành động của các bạn trẻ thường hay làm? (1 điểm)", image:"c.png" },
+    { type:"image", question:"Chủ đề phim hiện đại: Nhìn hình đoán đây là nhân vật gì? (2 điểm)", image:"cm.jpg" }
   ],
   9: [
-    { type:"text", question:"Phương trình bậc 2: x² - 5x + 6 = 0 có nghiệm là?", options:["x=1; x=6","x=2; x=3","x=-2; x=-3","x=1; x=-6"], answer:1 },
-    { type:"image", question:"Đây là hình ảnh của hiện tượng vật lý gì?", image:"https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Lightning_in_Okinawa.jpg/320px-Lightning_in_Okinawa.jpg", options:["Cầu vồng","Sấm sét","Cực quang","Nhật thực"], answer:1 },
-    { type:"text", question:"Tốc độ ánh sáng trong chân không xấp xỉ bao nhiêu?", options:["3×10⁶ m/s","3×10⁸ m/s","3×10¹⁰ m/s","3×10⁴ m/s"], answer:1 },
-    { type:"youtube", question:"Xem clip và cho biết đây là thể loại âm nhạc nào?", youtubeId:"kffacxfA7G4", options:["Nhạc đồng quê","Nhạc Pop Mỹ","Nhạc Blues","Nhạc Latin"], answer:1 },
-    { type:"text", question:"Định lý Pythagore áp dụng cho tam giác nào?", options:["Tam giác đều","Tam giác cân","Tam giác vuông","Tam giác bất kỳ"], answer:2 },
-    { type:"text", question:"Nguyên tố có số hiệu nguyên tử = 1 là gì?", options:["Heli","Neon","Hydro","Liti"], answer:2 }
+    { type:"text", question:"Chủ đề IQ: Một con vịt đứng trước 2 con vịt, sau 2 con vịt và ở giữa 2 con vịt. Hỏi có bao nhiêu con vịt? (2 điểm)" },
+    { type:"image", question:"Chủ đề văn học: Nhìn hình đoán câu ca dao, tục ngữ (2 điểm)", image:"3m1l.png" },
+    { type:"text", question:"Chủ đề lịch sử: Ai là vị vua cuối cùng của triều Nguyễn? (1 điểm)", options:["Bảo Đại","Thành Thái","Duy Tân","Khải Định"], answer:0 },
+    { type:"text", question:"Chủ đề địa lý: Con sông dài nhất Việt Nam là sông nào? (1 điểm)", options:["Sông Hồng","Sông Đà","Sông Mã","Sông Mekong"] },
+    { type:"text", question:"Chủ đề đạo đức: Hành vi nào sau đây là vi phạm pháp luật? (1 điểm)", options:["Tố giác tội phạm","Làm đúng quy định của pháp luật","Trộm cắp","Đi đúng làn đường khi tham gia giao thông"] },
+    { type:"video", question:"Chủ đề em bé tập đếm: Hãy lắng nghe đoạn nhạc và cho biết có bao nhiêu từ? (3 điểm)", videoFile:"ba.mp4", startTime:77, playDuration:15 },
+    { type:"text", question:"Chủ đề toán: Một số có 2 chữ số. Khi đảo chữ số thì tăng thêm 27. Tìm số đó? (2 điểm)",},
+    { type:"text", question:"Chủ đề AI: Hãy kể tên một công cụ AI ở Việt Nam mà bạn biết? (1 điểm)" },
+    { type:"text", question:"Chủ đề sinh học: Hãy kể 1 loại bệnh mà do Nhiễm sắc thể gây ra? (3 điểm)" },
+    { type:"text", question:"Chủ đề hóa học: Hãy viết 1 công thức hóa học của muối ăn(1 điểm)" },
+    { type:"text", question:"Chủ đề vật lý: Vật nào dẫn điện tốt nhất? (1 điểm)", options:["Gỗ","Nhựa","Kim loại","Cao su"] },
+    { type:"image", question:"Chủ đề truyện cổ tích: Nhìn hình đoán truyện gì? (2 điểm)", image:"ck.png" },
+    { type:"image", question:"Chủ đề phim hoạt hình: Nhìn hình tên nhân vật? (2 điểm)", image:"tc.jpg" },
+    { type:"text", question:"Chủ đề tiếng anh: Hãy cho biết có từ tiếng anh nào bắt đầu chữ X___ (VD: X-Men) (2 điểm)" },
+    { type:"text", question:"Chủ đề buộc phải hỏi: Ông thầy dạy AI họ và tên là gì? (3 điểm). Nếu trả lời tên thầy là 'Trần Văn A' thì sẽ được 3 điểm, nếu trả lời đúng họ 'Trần' hoặc tên 'A' hoặc tên lót 'Văn' sẽ được 1 điểm, trả lời sai sẽ không được điểm nào." },
+    { type:"image", question:"Chủ đề âm nhạc: Nhìn hình đoán tên bài hát? (2 điểm)", image:"kbg.jpg" },
+    { type:"image", question:"Chủ đề gameshow: Nhìn hình đoán tên chương trình? (1 điểm)", image:"altp.png]" },
+    { type:"text", question:"Chủ đề hỏi cho có: Happy Ultra Ego là biệt danh của tui, vậy nó gắn liền tới nhân vật nào mà tui cực kỳ thích trong 10 năm qua? (Gợi ý: Nhân vật trong phim hoạt hình 6 chữ) (3 điểm)" },
+    { type:"image", question:"Chủ đề hành động: Nhìn hình đoán hành động của các bạn trẻ thường hay làm? (1 điểm)", image:"c.png" },
+    { type:"image", question:"Chủ đề phim hiện đại: Nhìn hình đoán đây là nhân vật gì? (2 điểm)", image:"cm.jpg" }
+  ],
+  10: [
+    { type:"text", question:"Chủ đề IQ: Một con vịt đứng trước 2 con vịt, sau 2 con vịt và ở giữa 2 con vịt. Hỏi có bao nhiêu con vịt? (2 điểm)" },
+    { type:"image", question:"Chủ đề văn học: Nhìn hình đoán câu ca dao, tục ngữ (2 điểm)", image:"3m1l.png" },
+    { type:"text", question:"Chủ đề lịch sử: Ai là vị vua cuối cùng của triều Nguyễn? (1 điểm)", options:["Bảo Đại","Thành Thái","Duy Tân","Khải Định"], answer:0 },
+    { type:"text", question:"Chủ đề địa lý: Con sông dài nhất Việt Nam là sông nào? (1 điểm)", options:["Sông Hồng","Sông Đà","Sông Mã","Sông Mekong"] },
+    { type:"text", question:"Chủ đề đạo đức: Hành vi nào sau đây là vi phạm pháp luật? (1 điểm)", options:["Tố giác tội phạm","Làm đúng quy định của pháp luật","Trộm cắp","Đi đúng làn đường khi tham gia giao thông"] },
+    { type:"video", question:"Chủ đề em bé tập đếm: Hãy lắng nghe đoạn nhạc và cho biết có bao nhiêu từ? (3 điểm)", videoFile:"ba.mp4", startTime:77, playDuration:15 },
+    { type:"text", question:"Chủ đề toán: Một số có 2 chữ số. Khi đảo chữ số thì tăng thêm 27. Tìm số đó? (2 điểm)",},
+    { type:"text", question:"Chủ đề AI: Hãy kể tên một công cụ AI ở Việt Nam mà bạn biết? (1 điểm)" },
+    { type:"text", question:"Chủ đề sinh học: Hãy kể 1 loại bệnh mà do Nhiễm sắc thể gây ra? (3 điểm)" },
+    { type:"text", question:"Chủ đề hóa học: Hãy viết 1 công thức hóa học của muối ăn(1 điểm)" },
+    { type:"text", question:"Chủ đề vật lý: Vật nào dẫn điện tốt nhất? (1 điểm)", options:["Gỗ","Nhựa","Kim loại","Cao su"] },
+    { type:"image", question:"Chủ đề truyện cổ tích: Nhìn hình đoán truyện gì? (2 điểm)", image:"ck.png" },
+    { type:"image", question:"Chủ đề phim hoạt hình: Nhìn hình tên nhân vật? (2 điểm)", image:"tc.jpg" },
+    { type:"text", question:"Chủ đề tiếng anh: Hãy cho biết có từ tiếng anh nào bắt đầu chữ X___ (VD: X-Men) (2 điểm)" },
+    { type:"text", question:"Chủ đề buộc phải hỏi: Ông thầy dạy AI họ và tên là gì? (3 điểm). Nếu trả lời tên thầy là 'Trần Văn A' thì sẽ được 3 điểm, nếu trả lời đúng họ 'Trần' hoặc tên 'A' hoặc tên lót 'Văn' sẽ được 1 điểm, trả lời sai sẽ không được điểm nào." },
+    { type:"image", question:"Chủ đề âm nhạc: Nhìn hình đoán tên bài hát? (2 điểm)", image:"kbg.jpg" },
+    { type:"image", question:"Chủ đề gameshow: Nhìn hình đoán tên chương trình? (1 điểm)", image:"altp.png]" },
+    { type:"text", question:"Chủ đề hỏi cho có: Happy Ultra Ego là biệt danh của tui, vậy nó gắn liền tới nhân vật nào mà tui cực kỳ thích trong 10 năm qua? (Gợi ý: Nhân vật trong phim hoạt hình 6 chữ) (3 điểm)" },
+    { type:"image", question:"Chủ đề hành động: Nhìn hình đoán hành động của các bạn trẻ thường hay làm? (1 điểm)", image:"c.png" },
+    { type:"image", question:"Chủ đề phim hiện đại: Nhìn hình đoán đây là nhân vật gì? (2 điểm)", image:"cm.jpg" }
   ]
 };
 
@@ -396,7 +470,7 @@ let timerInterval = null, timeLeft = TOTAL_TIME, selectedOption = null;
 let isPaused = false, videoInterval = null;
 
 function initCounts() {
-  for (let g of [6,7,8,9]) {
+  for (let g of [6,7,8,9,10]) {
     const el = document.getElementById('count-' + g);
     if (el) el.textContent = (QUESTIONS[g]?.length || 0) + ' câu hỏi';
   }
@@ -410,7 +484,7 @@ function showScreen(id) {
 function startQuiz(grade) {
   currentGrade = grade; questions = shuffle([...QUESTIONS[grade]]);
   currentIndex = 0; selectedOption = null; isPaused = false;
-  const colors = { 6:'#f7c948', 7:'#ff6b6b', 8:'#4ecdc4', 9:'#a78bfa' };
+  const colors = { 6:'#f7c948', 7:'#ff6b6b', 8:'#4ecdc4', 9:'#a78bfa', 10:'#a78bfa' };
   const badge = document.getElementById('grade-badge');
   badge.textContent = 'Lớp ' + grade;
   badge.style.color = colors[grade]; badge.style.borderColor = colors[grade];
